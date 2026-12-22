@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guess Right or Drink</title>
+<meta name="claude:search" content="A pass-the-phone card guessing drinking game. Add players, shuffle, draw a card and guess its value with higher or lower hints. Dark blue table with cream playing cards and sound effects.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guess or Drink">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD3ElEQVR4nO3bu1EkQRBF0ZwNfEAmkFfBgMURpDVsJSzBAJQ1AFcQmoAhhtfT/3qVeY8F2ZW3KkaZ0+39YwA/+dV6APgiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAPSTesBrnt7fW49wl7uHp5ajzDm5PyPt8RZnLNNxDSOIlmcM0zE8TdHwTLC8qvt4jA8o8O4fbtXHG6nczyrE/CKA1aM4rC6NA35nINRHHDjEofPdXFgchouccAQcUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4vvn/52/rEYwQx5ehDPr4RBwfzpugjwFxQCKOiJ+eCh6PII7QHdBH9TjGCyjeR+k4puy+ch+l48C4unFMfxLKPh5F45i775p9VIxj2aYL9lEujjU7rtZHuTgwXa041l/9Uo9HoTi22mudPqrEse1Gi/RRIo49dlmhjxJxYJn8cex3xdM/Hsnj2Ht/ufvIHMcxm0vcR9o4jtxZ1j7SxoH1csZx/FVO+XgkjKPVnvL1kS2OthtK1keqOBx24zDDVlLFgW3licPnyvpMslKSONz24TbPMhni8NyE51SzdB+H8w6cZ5ui+ziwn77j8L+a/hOO6DiOXs69lzkvdRzH75d/rUeYpJc5L3UcR/Rw7v4Tjug7Duyq+zicr6bzbFN0H0e47sBzqlkyxBF+m3CbZ5kkcYTTPnwmWSlPHNhcqjgcrqzDDFtJFUe03k2mMiJfHNFuQ8nKiJRxRIs95SsjssaBTaSN48irnPLZiMRxxFE7y1pG5I4j9t9c4jIifRyx5/5ylxEV4sBiJeLY44qnfzaiSByx9S4rlBF14ojtNlqkjCgVR2yx1zplRLU4MEu5ONZc/VLPRhSMI5buuFoZUTOOmL/pgmVE2Thizr5rlhGV48BVpeOY8iSUfTaieBxxbfeVywjiCF1A8TKCOAaXHVBGEAdGEMeH86eCZ2NAHF+GJijjE3F8QxnniAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAckljruHp9YjGDE5DZc4YMgoDpPr0pzPORjFATdecfhcmlasTsArjjA7nYO5fbtdHOF3Rscw/OrT7f1j6xmkt9fn1iMcwTCLgXUcg8SJ2GYx6CAOtOL4mwMmiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHpHfpbdw7fX5qyAAAAABJRU5ErkJggg==">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="setup">
+  <h1>Guess right<br>or drink</h1>
+  <form id="add"><input id="name" placeholder="Name" maxlength="20" autocomplete="off" aria-label="Player name"><button>Add player</button></form>
+  <ul id="list"></ul>
+  <button class="main" id="start" disabled>Add at least 2 players</button>
+</section>
+<section id="game" hidden>
+  <div id="who"></div>
+  <div class="table">
+    <button class="card" id="deck" aria-label="Draw a card"></button>
+    <div class="card" id="card"></div>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="keys" id="keys"></div>
+  <button class="main" id="shuffle">Shuffle the deck</button>
+  <p><button id="back">Change players</button></p>
+</section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
