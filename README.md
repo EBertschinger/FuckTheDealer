@@ -1,9 +1,9 @@
 # Guess Right or Drink
- 
+
 A pass-the-phone card drinking game for 2 or more players. It started as an Android school project and was rebuilt as a web game, so it also runs on iPhone.
- 
+
 ## How to play
- 
+
 1. Add all players, start the game and shuffle the deck.
 2. The dealer draws a card and keeps it hidden from the guesser.
 3. The guesser names a value (2 to Ace) and the dealer taps it.
@@ -12,21 +12,20 @@ A pass-the-phone card drinking game for 2 or more players. It started as an Andr
    - Right on the second try: the dealer drinks 2 sips.
    - Wrong again: the guesser drinks the difference between the guess and the card.
 4. The next player who isn't the dealer becomes the guesser.
-5. The dealer only changes after someone guesses a card correctly.
- 
+5. Whoever guesses a card correctly becomes the new dealer.
+
 ## Run it
- 
+
 Open `index.html` in a browser, or host the files with GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**.
- 
+
 On iPhone, open the link in Safari and tap **Share → Add to Home Screen**.
- 
+
 ## Files
- 
+
 - `index.html`: page structure
 - `style.css`: design
 - `game.js`: game logic and sounds
- 
+
 Built with plain HTML, CSS and JavaScript.
- 
+
 Please drink responsibly. Water or soft drinks work just as well.
- 

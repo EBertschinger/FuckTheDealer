@@ -86,7 +86,7 @@ function guess(v) {
   if (!diff) {
     say(`Correct! ${players[dealer]}, drink ${second ? 2 : 4} sips`);
     tone([523,659,784,1047]);
-    dealer = (dealer + 1) % players.length;
+    dealer = guesser;
   } else {
     say(`${players[guesser]}, drink ${diff} ${diff > 1 ? 'sips' : 'sip'}`);
     tone([300,230,170], 'sawtooth');
