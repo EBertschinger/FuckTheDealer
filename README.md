@@ -14,6 +14,10 @@ A pass-the-phone card drinking game for 2 or more players. It started as an Andr
 4. The next player who isn't the dealer becomes the guesser.
 5. Whoever guesses a card correctly becomes the new dealer.
 
+## Joker mode
+
+Choose **Joker** before starting to add two jokers. If the card is a joker, the guesser drinks double the value of their first guess (J = 11, Q = 12, K = 13, A = 14), and the next player guesses. The dealer stays.
+
 ## Run it
 
 Open `index.html` in a browser, or host the files with GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**.

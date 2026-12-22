@@ -86,6 +86,7 @@ $('back').onclick = () => { $('game').hidden = true; $('setup').hidden = false; 
 function newDeck() {
   cards = [];
   for (const s of '♠♥♦♣') RANKS.forEach((r, i) => cards.push({ r, s, v: i + 2 }));
+  if ($('joker').checked) for (let n = 0; n < 2; n++) cards.push({ r: 'Joker', s: '★', v: 0 });
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -102,8 +103,8 @@ $('shuffle').onclick = () => {
 $('deck').onclick = () => {
   card = cards.pop();
   const el = $('card'), small = document.createElement('small');
-  el.className = 'card' + ('♥♦'.includes(card.s) ? ' red' : '');
-  small.textContent = card.r + card.s;
+  el.className = 'card' + ('♥♦★'.includes(card.s) ? ' red' : '');
+  small.textContent = card.v ? card.r + card.s : card.r;
   el.replaceChildren(small, card.s);
   void el.offsetWidth; el.classList.add('flip');
   swish(1);
@@ -114,13 +115,16 @@ $('deck').onclick = () => {
 
 function guess(v) {
   const diff = Math.abs(card.v - v);
-  if (diff && !second) {
+  if (card.v && diff && !second) {
     second = true; chime(card.v > v ? [330, 494] : [494, 330], .16);
     say(`The card is ${card.v > v ? 'higher' : 'lower'} than ${RANKS[v - 2]}`);
     [...$('keys').children].forEach((b, i) => b.disabled = card.v > v ? i + 2 <= v : i + 2 >= v);
     return;
   }
-  if (!diff) {
+  if (!card.v) {
+    say(`Joker! ${players[guesser]}, drink ${v * 2} sips`);
+    chime([523, 370, 494, 349, 587], .09);
+  } else if (!diff) {
     say(`Correct! ${players[dealer]}, drink ${second ? 2 : 4} sips`);
     chime([392,494,587], .14);
     dealer = guesser;

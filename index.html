@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fuck the dealer</title>
+<title>Guess Right or Drink</title>
 <meta name="claude:search" content="A pass-the-phone card guessing drinking game. Add players, shuffle, draw a card and guess its value with higher or lower hints. Dark blue table with cream playing cards and sound effects.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Guess or Drink">
@@ -14,9 +14,10 @@
 <body>
 <main>
 <section id="setup">
-  <h1>Fuck the dealer</h1>
+  <h1>Guess right<br>or drink</h1>
   <form id="add"><input id="name" placeholder="Name" maxlength="20" autocomplete="off" aria-label="Player name"><button>Add player</button></form>
   <ul id="list"></ul>
+  <fieldset><legend>Game mode</legend><label><input type="radio" name="mode" checked> Normal</label> <label><input type="radio" name="mode" id="joker"> Joker</label></fieldset>
   <button class="main" id="start" disabled>Add at least 2 players</button>
 </section>
 <section id="game" hidden>
