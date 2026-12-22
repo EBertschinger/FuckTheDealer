@@ -1,4 +1,4 @@
-# Guess Right or Drink
+# Fuck the dealer
 
 A pass-the-phone card drinking game for 2 or more players. It started as an Android school project and was rebuilt as a web game, so it also runs on iPhone.
 
