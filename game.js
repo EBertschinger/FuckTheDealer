@@ -4,12 +4,13 @@ let players = [], cards = [], card, dealer = 0, guesser = 1, second = false, aud
 
 function tone(freqs, type = 'triangle') {
   try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     audio.resume();
     freqs.forEach((f, i) => {
       const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
       o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(.15, t);
+      g.gain.setValueAtTime(.5, t);
       g.gain.exponentialRampToValueAtTime(.001, t + .18);
       o.connect(g).connect(audio.destination);
       o.start(t); o.stop(t + .2);
