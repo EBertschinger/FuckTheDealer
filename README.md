@@ -1,10 +1,10 @@
-# Fuck the dealer
+# Guess Right or Drink
 
 A pass-the-phone card drinking game for 2 or more players. It started as an Android school project and was rebuilt as a web game, so it also runs on iPhone.
 
 ## How to play
 
-1. Add all players, start the game and shuffle the deck.
+1. Add all players, and start the game. The deck is already shuffled; shuffle again only when it is empty.
 2. The dealer draws a card and keeps it hidden from the guesser.
 3. The guesser names a value (2 to Ace) and the dealer taps it.
    - Right on the first try: the dealer drinks 4 sips.

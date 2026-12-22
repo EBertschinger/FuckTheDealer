@@ -2,19 +2,49 @@ const $ = id => document.getElementById(id);
 const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 let players = [], cards = [], card, dealer = 0, guesser = 1, second = false, audio;
 
-function tone(freqs, type = 'triangle') {
+function ctx() {
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  return audio;
+}
+
+// Soft volume curve: quick rise, smooth fade
+function play(source, start, length, volume, filter) {
+  const g = audio.createGain();
+  g.gain.setValueAtTime(.0001, start);
+  g.gain.exponentialRampToValueAtTime(volume, start + .04);
+  g.gain.exponentialRampToValueAtTime(.0001, start + length);
+  (filter ? source.connect(filter) : source).connect(g).connect(audio.destination);
+  source.start(start);
+  source.stop(start + length);
+}
+
+// Bell-like notes: a sine wave plus quieter, shorter overtones
+function chime(freqs, gap = .11) {
   try {
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume();
-    freqs.forEach((f, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
-      o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(.5, t);
-      g.gain.exponentialRampToValueAtTime(.001, t + .18);
-      o.connect(g).connect(audio.destination);
-      o.start(t); o.stop(t + .2);
-    });
+    ctx();
+    freqs.forEach((f, i) => [[1, .2, .7], [2, .02, .35]].forEach(([mult, vol, len]) => {
+      const o = audio.createOscillator();
+      o.frequency.value = f * mult;
+      play(o, audio.currentTime + i * gap, len, vol);
+    }));
+  } catch (e) {}
+}
+
+// Paper sound: short bursts of filtered noise
+function swish(count) {
+  try {
+    ctx();
+    const buffer = audio.createBuffer(1, audio.sampleRate * .2, audio.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    for (let i = 0; i < count; i++) {
+      const s = audio.createBufferSource(), f = audio.createBiquadFilter();
+      s.buffer = buffer;
+      f.type = 'lowpass'; f.frequency.value = 900 + Math.random() * 500;
+      play(s, audio.currentTime + i * .055, count > 1 ? .07 : .18, count > 1 ? .4 : .25, f);
+    }
   } catch (e) {}
 }
 
@@ -45,21 +75,26 @@ function ready() {
 }
 
 $('start').onclick = () => {
-  dealer = 0; guesser = 1; second = false; cards = [];
+  chime([262, 330, 262, 392], .13);
+  dealer = 0; guesser = 1; second = false; newDeck();
   $('card').textContent = ''; $('card').className = 'card';
   $('setup').hidden = true; $('game').hidden = false;
-  turn(); ready(); say('Shuffle the deck to begin');
+  turn(); ready(); say('Tap the deck to draw');
 };
 $('back').onclick = () => { $('game').hidden = true; $('setup').hidden = false; };
 
-$('shuffle').onclick = () => {
+function newDeck() {
   cards = [];
   for (const s of '♠♥♦♣') RANKS.forEach((r, i) => cards.push({ r, s, v: i + 2 }));
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
   }
-  tone([200,260,220,300,240,330], 'square');
+}
+
+$('shuffle').onclick = () => {
+  newDeck();
+  swish(20);
   $('card').textContent = ''; $('card').className = 'card';
   ready(); say('Tap the deck to draw');
 };
@@ -71,7 +106,7 @@ $('deck').onclick = () => {
   small.textContent = card.r + card.s;
   el.replaceChildren(small, card.s);
   void el.offsetWidth; el.classList.add('flip');
-  tone([500]);
+  swish(1);
   $('deck').disabled = true;
   keys(true);
   say('Hide the card. Dealer, tap each guess.');
@@ -80,17 +115,18 @@ $('deck').onclick = () => {
 function guess(v) {
   const diff = Math.abs(card.v - v);
   if (diff && !second) {
-    second = true; tone([300]);
-    say(card.v > v ? 'Higher' : 'Lower');
+    second = true; chime(card.v > v ? [330, 494] : [494, 330], .16);
+    say(`The card is ${card.v > v ? 'higher' : 'lower'} than ${RANKS[v - 2]}`);
+    [...$('keys').children].forEach((b, i) => b.disabled = card.v > v ? i + 2 <= v : i + 2 >= v);
     return;
   }
   if (!diff) {
     say(`Correct! ${players[dealer]}, drink ${second ? 2 : 4} sips`);
-    tone([523,659,784,1047]);
+    chime([392,494,587], .14);
     dealer = guesser;
   } else {
     say(`${players[guesser]}, drink ${diff} ${diff > 1 ? 'sips' : 'sip'}`);
-    tone([300,230,170], 'sawtooth');
+    chime([220]);
   }
   second = false;
   do { guesser = (guesser + 1) % players.length; } while (guesser === dealer);
